@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: fleetos-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python generate_data.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: REPLAY_INTERVAL_SECONDS
+        value: "1.0"
